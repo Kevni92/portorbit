@@ -9,48 +9,61 @@ Der Spieler kann im Browser mit einem sichtbaren, steuerbaren Raumschiff in eine
 - Keine internen Feature-Abhängigkeiten. Technischer Paketbezug und Integration noch nicht nachgewiesen; erst im Technical Design prüfen.
 
 ## Umfang und Nicht-Ziele
-- Vorschlag: direkter Einstieg mit einem bereits ausgestatteten Bibliotheksschiff, minimale Weltansicht mit dauerhaft sichtbarem Spielerschiff, Schub und Richtungsänderung. Keine Schiffsauswahl.
-- F-002 (#2): ausgearbeitete Kameraführung, Zoom (zu bestätigen), Parallax-Sternenfeld. F-003 (#3): ausgearbeitete Triebwerks-/Bewegungseffekte und HUD (zu bestätigen).
+- Vorschlag: direkter Einstieg mit einem bereits ausgestatteten Bibliotheksschiff, minimale Weltansicht mit dauerhaft sichtbarem Spielerschiff, vollständige Flugsteuerung gemäß Testflug (Schub, Drehung, Seitenschub, Bremsung, Flugassistent). Keine Schiffsauswahl.
+- F-002 (#2): ausgearbeitete Kameraführung, Mausrad-Zoom gemäß Testflug (Detailregeln in F-002), Parallax-Sternenfeld. F-003 (#3): ausgearbeitete Triebwerks-/Bewegungseffekte und HUD (zu bestätigen).
 - Nicht-Ziele: Sternsystemobjekte, Docking, Handel, Kampf, Schiffskatalog/Ausrüstung, Spielstände, NPCs, mobile Eingaben ohne PO-Entscheidung.
 
 ## Fachliche Regeln und Invarianten
 - Ein Spielerschiff; erkennbare Silhouette in Draufsicht, Position und Orientierung entsprechen dem Schiffsverhalten.
 - Bibliotheksflugmodell maßgeblich; keine zusätzliche, widersprüchliche Flugphysik.
-- Vorschlag: keine hängenbleibenden Steuerbefehle nach Fokusverlust. Kein unbeabsichtigter neuer Schub; verbleibende Bewegung folgt dem gewählten Flugmodell.
-- Konkrete Bewegungsregeln, Assistenz, Bremsung, Eingaben, Startzustand und Ressourcenverhalten noch offen.
+- Verbindliche PO-Entscheidung Q01/Q02 vom 08.12.2026: Flugsteuerung und Flugmodell des PortOrbit-Ships-Testflugs übernehmen, ohne abweichende Flugphysik.
+- Vorwärts W/↑, rückwärts S/↓, links drehen A/←, rechts drehen D/→, seitlich links Q, seitlich rechts E, aktiv bremsen X (halten), Flugassistent F (einmal pro Tastendruck umschalten; keine Wiederholung beim Halten).
+- Flugassistent beim Start aktiv. Ohne manuelle Eingabe dämpft er die Geschwindigkeit auf der jeweiligen unbetätigten Schiffsachse sowie die Rotation ohne Drehbefehl. Ohne Assistent bleiben lineare und angulare Bewegung ohne entsprechende Steuerbefehle erhalten, innerhalb der Bibliotheksgrenzen. Drehung ändert nicht automatisch den linearen Geschwindigkeitsvektor.
+- X hat Vorrang vor Längs-/Seitenschub und aktiviert auch ohne Flugassistent die Rotationsdämpfung, sofern kein Drehbefehl anliegt. Die Bremskraft ist durch die verfügbaren Antriebe begrenzt; kein sofortiger Stillstand. Manuelles Drehen bleibt möglich.
+- Gegenläufige Tasten je Achse neutralisieren sich; Alternativtasten derselben Richtung erhöhen den Befehl nicht. Unterschiedliche Achsen sind gleichzeitig steuerbar.
+- Fokusverlust setzt gehaltene Tasten zurück; keine alten Steuerbefehle nach Rückkehr. Pfeiltasten scrollen während aktiver Spielsteuerung nicht. Eingabefelder übernehmen ihre normalen Tastaturfunktionen; der Testflug ignoriert neue Tastendrücke in Eingabefeldern.
+- Antriebskraft, Masse, Modulzustand, Ressourcen und Geschwindigkeitsbegrenzung folgen dem vorhandenen Bibliotheksflugmodell. Ob der erste Spielabschnitt normale Ressourcenverbräuche ohne Auftankmöglichkeit erhalten soll, bleibt Q05.
+- Quellen: [Testflug](https://github.com/Kevni92/portorbit-ships/blob/4a9bc88193ffb544d2ac320190abd7b434436dee/demo/src/sections/flight.ts), [Eingabe/Fokus](https://github.com/Kevni92/portorbit-ships/blob/4a9bc88193ffb544d2ac320190abd7b434436dee/demo/src/main.ts), [ShipController](https://github.com/Kevni92/portorbit-ships/blob/4a9bc88193ffb544d2ac320190abd7b434436dee/src/core/controller/ShipController.ts), [MovementSystem](https://github.com/Kevni92/portorbit-ships/blob/4a9bc88193ffb544d2ac320190abd7b434436dee/src/core/systems/MovementSystem.ts).
 
 ## Spielerabläufe, UI/UX und Feedback
-Vorschlag: Spiel öffnen → Schiff erscheint → Steuerbefehle ausführen → Befehle loslassen → weiterfliegen oder abbremsen abhängig vom gewählten Flugmodell. Minimale Weltansicht soll Steuerung überprüfbar machen; genaue Kameraregeln und Feedback siehe F-002/F-003. Desktop-Tastatur als erster Vorschlag; mobile Unterstützung, alternative Eingaben und Zugänglichkeit noch abzustimmen.
+Vorschlag: Spiel öffnen → Schiff erscheint → Steuerbefehle ausführen → Befehle loslassen → weiterfliegen oder abbremsen abhängig vom gewählten Flugmodell. Minimale Weltansicht soll Steuerung überprüfbar machen; genaue Kameraregeln und Feedback siehe F-002/F-003. Desktop-Tastatur gemäß PO-Entscheidung Q02; mobile Unterstützung, weitere Eingabemethoden und Zugänglichkeit noch abzustimmen. Mausrad-Zoom gehört zu F-002; Waffen/Zielen (E-006), Bergbau (E-005) und Hyperraum (E-007) bleiben außerhalb von F-001, ihre Demo-Belegungen sind Referenz, keine Freigabe dieser Mechaniken.
 
 ## User Stories (Entwurf)
 - F-001-US-01: Als Spieler möchte ich direkt ein sichtbares Schiff erhalten, damit ich mit dem Flug beginnen kann.
-- F-001-US-02: Als Spieler möchte ich Schub und Drehung kontrollieren, damit ich mein Schiff gezielt bewegen kann.
+- F-001-US-02: Als Spieler möchte ich Schub, Drehung, Seitenschub, Bremsung und Flugassistent kontrollieren, damit ich mein Schiff gezielt bewegen kann.
 - F-001-US-03: Als Spieler möchte ich mich auf die Steuerung verlassen können, damit ein Fokuswechsel keine unbeabsichtigten Steuerbefehle hinterlässt.
 
 ## Akzeptanzkriterien (Entwurf; Muss/Soll und Details durch PO zu bestätigen)
 | ID | Story | Muss/Soll | Given / When / Then |
 |---|---|---|---|
 | F-001-AC-01 | F-001-US-01 | Muss | Gegeben ein erfolgreicher Spielstart; wenn die erste Weltansicht angezeigt wird, dann ist genau ein steuerbares Spielerschiff in Draufsicht sichtbar. |
-| F-001-AC-02 | F-001-US-02 | Muss | Gegeben ein flugbereites Schiff mit ausreichenden Ressourcen; wenn der Vorwärtsschub betätigt wird, dann ändert sich seine Geschwindigkeit in Bugrichtung entsprechend dem Bibliotheksflugmodell. |
-| F-001-AC-03 | F-001-US-02 | Muss | Gegeben ein drehfähiges Schiff; wenn der Spieler links bzw. rechts dreht, dann ändert sich seine Orientierung in die jeweilige Richtung und die sichtbare Silhouette folgt ihr. |
+| F-001-AC-02 | F-001-US-02 | Muss | Gegeben ein flugbereites Schiff mit ausreichenden Ressourcen; wenn W oder ↑ einzeln aus dem Stillstand gehalten wird, dann nimmt die Geschwindigkeit in Bugrichtung zu; beide Alternativtasten bewirken denselben Schub. |
+| F-001-AC-03 | F-001-US-02 | Muss | Gegeben ein drehfähiges Schiff; wenn A/← bzw. D/→ aus dem Stillstand der Rotation gehalten wird, dann dreht das Schiff in die jeweilige Richtung und die sichtbare Silhouette folgt ihr. |
 | F-001-AC-04 | F-001-US-03 | Muss | Gegeben ein aktiver Steuerbefehl; wenn die Anwendung den Eingabefokus verliert und zurückerhält, dann bleibt kein alter Steuerbefehl aktiv; die Restbewegung folgt dem gewählten Flugmodell. |
-| F-001-AC-05 | F-001-US-02 | Muss | Gegeben ein fliegendes Schiff; wenn der Schubbefehl losgelassen wird, dann endet der manuelle Schub; das weitere Flugverhalten entspricht der noch festzulegenden Assistenzregel. |
+| F-001-AC-05 | F-001-US-02 | Muss | Gegeben ein fliegendes Schiff; wenn der Schubbefehl losgelassen wird, dann endet der manuelle Schubbefehl; mit aktivem Assistenten wird die Geschwindigkeit auf der unbetätigten Achse gedämpft, ohne Assistenten bleibt sie bei fehlenden weiteren Befehlen innerhalb der Bibliotheksgrenzen erhalten. |
 | F-001-AC-06 | F-001-US-01 | Muss | Gegeben die freigegebene Integrationsvorgabe; wenn das Feature geprüft wird, dann belegt die technische Evidenz tatsächliche Nutzung von PortOrbit Ships für Schiff, Bewegung und Rendering sowie PixiJS 8, ohne duplizierende Eigenimplementierung. |
 
+| F-001-AC-07 | F-001-US-02 | Muss | Gegeben ein ruhendes, manövrierfähiges Schiff; wenn S oder ↓ gehalten wird, dann nimmt die Geschwindigkeit entgegen der Bugrichtung zu; bei Q bzw. E steigt sie quer zum Bug nach links bzw. rechts. |
+| F-001-AC-08 | F-001-US-02 | Muss | Gegeben ein neu gestartetes Schiff; wenn F gedrückt und gehalten wird, dann wechselt der initial aktive Assistent genau einmal auf aus; nach Loslassen und erneutem Drücken wechselt er auf an. |
+| F-001-AC-09 | F-001-US-02 | Muss | Gegeben ein Schiff mit nichtnull linearer und angularer Geschwindigkeit unter der Geschwindigkeitsgrenze, ausreichenden Manövriertriebwerken und ohne weitere Befehle; wenn ein gleich langer Flugabschnitt mit aktivem bzw. deaktiviertem Assistenten vergeht, dann sinken mit Assistent die Beträge der Drift und Rotation, ohne Assistent bleiben die Geschwindigkeiten erhalten (innerhalb numerischer Toleranz). |
+| F-001-AC-10 | F-001-US-02 | Muss | Gegeben ein bewegtes, bremsfähiges Schiff in jedem Assistenzmodus; wenn X gehalten wird, auch bei gleichzeitigem W oder Q, dann verringert sich der Betrag der linearen Geschwindigkeit statt weiter manuell zu beschleunigen; bei fehlendem Drehbefehl wird auch die Rotation gedämpft. Nach Loslassen gilt wieder die normale Assistenzregel. |
+| F-001-AC-11 | F-001-US-02 | Muss | Gegeben ein ruhendes Schiff; wenn W+S, A+D oder Q+E jeweils gleichzeitig gehalten werden, dann erzeugt die jeweilige Achse keinen manuellen Befehl. W+↑ erzeugt denselben Befehl wie W allein; W+D erlaubt Schub und Drehung zugleich. |
+| F-001-AC-12 | F-001-US-03 | Muss | Gegeben die aktive Spielansicht ohne fokussiertes Eingabefeld; wenn Pfeiltasten zum Fliegen verwendet werden, dann scrollt der Browser nicht. Wenn ein Texteingabefeld fokussiert ist und eine neue Flugtaste gedrückt wird, dann entsteht daraus kein neuer Flugsteuerbefehl. |
+
 ## Randfälle und Fehlerzustände
-Fokusverlust, gleichzeitige/gegensätzliche Befehle, fehlende Schiffsressourcen, Start-/Ladefehler, Größenänderung des Fensters; Verhalten noch konkretisieren.
+Fokusverlust und gleichzeitige/gegensätzliche Befehle sind gemäß Q02 definiert. Fehlende Schiffsressourcen, Start-/Ladefehler und Größenänderung des Fensters bleiben zu konkretisieren.
 
 ## Balancing / Simulation
 Keine eigenen Zahlenwerte festgelegt. Bibliothekswerte für Startschiff als Vorschlag; spätere Balance in E-002. Keine Aussage über bereits getestetes Laufzeitverhalten.
 
 ## Offene Fragen und Entscheidungen
-- Q01 Flugmodell: A) Flugassistent dauerhaft aktiv (Vorschlag für Einstieg); B) inertialer Flug ohne Assistent; C) Spieler kann umschalten. Bibliothek unterstützt Schub, Strafe, Drehung und Flugassistent; siehe [README](https://github.com/Kevni92/portorbit-ships/blob/4a9bc88193ffb544d2ac320190abd7b434436dee/README.md).
-- Q02 Steuerung: Tastaturbelegung, Rückwärtsschub, Seitenschub, Bremsen, gleichzeitige Befehle.
+- Q01 Flugmodell: ENTSCHIEDEN – unverändertes Bibliotheksflugmodell, Assistent initial an und umschaltbar.
+- Q02 Steuerung: ENTSCHIEDEN – Testflug-Belegung und Eingabeverhalten für Flugfunktionen gemäß PO-Auftrag vom 08.12.2026. Mausrad-Zoom in F-002; übrige Demo-Funktionen später.
 - Q03 Start: Startschiff, Anfangsposition, Ausrichtung, Geschwindigkeit, Ressourcen und direkter Einstieg.
 - Q04 Grenzen: minimale Kameraführung, Fehlerzustände, Plattform-/Browserumfang, Eingabefokus und Fenstergröße.
 - Q05 Ressourcen: vorhandene Energie-/Treibstoffregeln im ersten Flug aktiv? Verhalten bei leerem Tank/fehlendem Antrieb.
 - Q06 messbare Abnahmewerte und konkrete Testfälle nach den PO-Entscheidungen.
-- Verbindlich entschieden: PortOrbit Ships und PixiJS wiederverwenden. Alle weiteren Details und die Feature-Zerlegung sind BA-Vorschläge.
+- Verbindlich entschieden: PortOrbit Ships und PixiJS wiederverwenden. Q01/Q02 sind ebenfalls entschieden. Weitere Details und die Feature-Zerlegung bleiben BA-Vorschläge.
 
 ## Freigabereferenz
-OFFEN. Freigabe durch PO für eine konkrete Git-Revision im Issue/PR-Kommentar; bis dahin keine technische Planung oder Implementierung.
+OFFEN für Gesamtfeature. PO-Teilentscheidung Q01/Q02 dokumentiert; Freigabe durch PO für eine konkrete Git-Revision im Issue/PR-Kommentar; bis dahin keine technische Planung oder Implementierung.
