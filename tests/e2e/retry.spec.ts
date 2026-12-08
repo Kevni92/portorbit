@@ -40,6 +40,9 @@ test('B2: failed WebGL initialization is cleaned up and Retry starts one session
   expect(failureState.types.some((type) => type.startsWith('webgl'))).toBe(true);
   await expect(retry).toBeEnabled();
   await expect(page.getByTestId('world-canvas')).toHaveCount(0);
+  const failureScreenshot = testInfo.outputPath('f001-browser-b2-failure.png');
+  await page.screenshot({ path: failureScreenshot });
+  await testInfo.attach('F-001 Chromium B2 startup error', { path: failureScreenshot, contentType: 'image/png' });
 
   await retry.click();
   const canvas = page.getByTestId('world-canvas');

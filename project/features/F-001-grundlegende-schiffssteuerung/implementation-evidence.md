@@ -44,6 +44,7 @@ Lokale Playwright-Ausgaben (Browserjob lädt Screenshots/Diagnose als Artefakt h
 
 - `artifacts/test-results/flight-B1-flight-input-ful-693ac-holds-and-resize-continuity/f001-browser-b1.png`
 - `artifacts/test-results/flight-B1-flight-input-ful-693ac-holds-and-resize-continuity/f001-browser-b1-overlay.png`
+- `artifacts/test-results/retry-B2-failed-WebGL-init-18521-nd-Retry-starts-one-session/f001-browser-b2-failure.png`
 - `artifacts/test-results/retry-B2-failed-WebGL-init-18521-nd-Retry-starts-one-session/f001-browser-b2.png`
 
 **Noch nicht erfolgt:** native Sicht-/Kompatibilitätsqualifikation in Chrome, Firefox und Edge auf den im Plan genannten Desktop-OS-Versionen. Browserautomation allein weist diese Zielbrowser nicht nach. Das ist vor ACCEPTANCE durch Technical Reviewer/Acceptance Reviewer gezielt zu prüfen; Details stehen in der folgenden Matrix.
@@ -83,7 +84,7 @@ Lokale Playwright-Ausgaben (Browserjob lädt Screenshots/Diagnose als Artefakt h
 
 ## Status und Übergabe
 
-- Implementierungs-PR: wird nach Abschluss der lokalen Prüfung erstellt und ohne `Closes #1` mit Issue #1 verknüpft.
-- GitHub Actions: ausstehend bis PR-Erstellung; Run-URL, Head-SHA und einzelne Jobresultate werden hier nachgelesen und ergänzt.
+- Implementierungs-PR: [#7](https://github.com/Kevni92/portorbit/pull/7), offen, gegen `main`, ohne automatische Issue-Schließung. Der PR enthält die Planunterlagen aus PR #6, weil dieser noch offen ist; PR #6 bleibt ungemergt.
+- GitHub Actions: läuft am PR-Head; Run-URL, Head-SHA und einzelne Jobresultate werden hier nachgelesen und ergänzt.
 - Nächster Gate: getrennte Rolle **Technical Reviewer** prüft Diff, gefixte Revisionen, Evidenz, CI und die offenen Sicht-/Browserpunkte. Statuswechsel auf `TECHNICAL_REVIEW` erfolgt erst zusammen mit dieser konkreten Übergabe.
 - Kein Selbstreview als Abnahme, kein Merge.
