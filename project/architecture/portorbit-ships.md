@@ -1,7 +1,7 @@
 # PortOrbit Ships – Integrationsleitlinie
 
 ## Vorgabe und analysierter Stand
-PO-Vorgabe vom 08.12.2026: Die bestehende Bibliothek ist für Schiffsdaten, -logik und -darstellung zu nutzen. Keine duplizierenden Systeme. Dieses Dokument ist eine projektweite Abhängigkeitsvorgabe und vorläufige Schnittstellenanalyse, kein freigegebener technischer Feature-Plan.
+PO-Vorgabe vom 08.12.2026: Die bestehende Bibliothek ist für Schiffsdaten, -logik und -darstellung zu nutzen. Keine duplizierenden Systeme. PO-Präzisierung vom 08.12.2026: Für jedes Feature alle im jeweiligen Umfang benötigten, bereits dokumentierten und implementierten Funktionen, Spielregeln, Standardwerte und Darstellungen aus PortOrbit Ships unverändert wiederverwenden. Keine erneute fachliche Auswahl bereits bestehender Bibliotheksregeln und keine parallele Neuimplementierung. Neue oder abweichende Regeln, nachgewiesene Lücken und Widersprüche zwischen Dokumentation und Implementierung mit dem PO klären; Erweiterungen der Bibliothek gemäß Integrationsleitlinie upstream. Die Feature-Reihenfolge und Freigabegates bleiben bestehen; spätere Mechaniken werden nicht vorgezogen. Dieses Dokument ist eine projektweite Abhängigkeitsvorgabe und vorläufige Schnittstellenanalyse, kein freigegebener technischer Feature-Plan.
 - Repository: https://github.com/Kevni92/portorbit-ships
 - Analysierter Commit: [4a9bc88193ffb544d2ac320190abd7b434436dee](https://github.com/Kevni92/portorbit-ships/commit/4a9bc88193ffb544d2ac320190abd7b434436dee)
 - Paket: @starforge/ships 0.1.0, MIT, ESM/TypeScript, PixiJS ^8.6.0 als optionaler Peer.
@@ -11,7 +11,7 @@ PO-Vorgabe vom 08.12.2026: Die bestehende Bibliothek ist für Schiffsdaten, -log
 ## Zuständigkeiten und Wiederverwendung
 | Epic | Bibliothek | PortOrbit ergänzt |
 |---|---|---|
-| E-001 | ShipGenerator, ShipController, Camera, ShipRenderer, Starfield, EffectsSystem | PixiJS-App, Eingabe, Hauptloop, Welt-Layer, Kamera-Follow, HUD |
+| E-001 | ShipGenerator, ShipController (einschließlich Energie- und Treibstoffsimulation), Camera, ShipRenderer, Starfield, EffectsSystem | PixiJS-App, Eingabe, Hauptloop, Welt-Layer, Kamera-Follow, HUD |
 | E-002 | ShipTemplate, ShipDefinition, ModuleRegistry, Slotkompatibilität, ShipStats, Energie, Fracht, serializeShip/parseSave | benannte stabile Schiffskataloge aus festen Seeds/Vorlagen, Besitz, Ausrüstungs-UI, Preise/Transaktionen, Spielstand |
 | E-003 | Kamera und Koordinatenkonvention | prozedurale Sternsysteme, Planeten/Monde/Stationen, Hintergrundebenen, Orbits |
 | E-004 | loadCargo/unloadCargo, cargoChanged, refuel | Andocken, Markt, Warenkatalog, Einheiten/Volumen/Masse, atomare Handelsvorgänge |
