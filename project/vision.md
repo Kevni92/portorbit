@@ -20,3 +20,6 @@ Browser; konkrete Desktop-/Mobilanforderungen, Eingabemethoden und Deployment OF
 
 ## Nicht-Ziele und Constraints
 Kein 3D-Renderer, keine vorgerenderten Sprites für Schiffe und Asteroiden, keine astronomisch maßstabsgetreue Darstellung. Kein vollständiger visueller Schiffseditor. Keine unnötige Komplexität im MVP. Wirtschaft, Rendering und Spielregeln langfristig modular erweiterbar halten. Diese Vision dokumentiert die Nutzeridee, ersetzt keine explizite Feature-Fachfreigabe. Multiplayer, Persistenzmodell, Zeitmodell, Verlustregeln und Balancing OFFEN.
+
+## Verbindliche Wiederverwendung
+Der Product Owner hat am 08.12.2026 festgelegt, dass [PortOrbit Ships](https://github.com/Kevni92/portorbit-ships) und PixiJS verwendet werden. Vorhandene Schiffsgenerierung, Modulsystem, Schiffslogik und Darstellung werden wiederverwendet; Spiellogik für Welt, Wirtschaft, NPCs und UI ergänzt sie. Die Bibliothek ersetzt keine fachliche Feature-Freigabe. Details: [Integrationsleitlinie](architecture/portorbit-ships.md).

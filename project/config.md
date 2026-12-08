@@ -10,7 +10,8 @@
 - Work Developer: bevorzugt effizientes Coding-Modell
 - Technical Reviewer: unabhängige Session bevorzugt
 - Merge-Autorisierung: nur ausdrücklich im Auftrag (PO kann hier eine abweichende Policy festlegen)
-- Techstack: Browser, 2D; PixiJS als bereits diskutierte Rendering-Präferenz, Version und übriger Stack OFFEN.
+- Techstack: Browser, 2D, TypeScript-kompatibel, PixiJS 8 (Peer-Abhängigkeit des Schiffsframeworks ^8.6.0; genaue Version bei Integration festlegen). Übriger Stack OFFEN.
+- Verbindliche Schiffsabhängigkeit: https://github.com/Kevni92/portorbit-ships, Paket `@starforge/ships`, analysierte Version 0.1.0, Commit `4a9bc88193ffb544d2ac320190abd7b434436dee`. Keine parallele Neuimplementierung vorhandener Funktionen; siehe [Integrationsleitlinie](architecture/portorbit-ships.md). Bezug als reproduzierbar gebautes, versionsfixiertes Paket; konkreter Installationsweg im ersten Technical Design prüfen.
 - Build-/Testbefehle: OFFEN (noch kein Spielcode)
 - CI-/Browserprüfungen: OFFEN; Browser-/UI-Tests im technischen Design berücksichtigen.
 - Deployment: OFFEN
