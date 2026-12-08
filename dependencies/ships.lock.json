@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/Kevni92/portorbit-ships.git",
+  "commit": "4a9bc88193ffb544d2ac320190abd7b434436dee",
+  "packageName": "@starforge/ships",
+  "packageVersion": "0.1.0",
+  "nodeVersion": "24.22.3",
+  "npmVersion": "11.19.1",
+  "sourceLockfileSha256": "ce1a02e2a74db44b3e35ab7ee2899f3e561e32c24569b60957d43e7afbabf092",
+  "archiveFile": "starforge-ships-0.1.0-4a9bc88193ff.tgz",
+  "archiveBytes": 209114,
+  "archiveSha256": "b77c474ebd5593d9671dee936143b6cfe295fd194f91f69e09b0ef49087d32c5",
+  "archiveIntegrity": "sha512-yz3BjagkfY4FJOJGTs/MbGm21H6OcRjrysptqxd0km0iPj6IGow9asnLv03eQxtUFGbOmnyRPS4JI+jsZ4u1kw=="
+}

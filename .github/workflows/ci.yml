@@ -1,0 +1,110 @@
+name: PortOrbit CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ci.yml'
+      - '.node-version'
+      - 'dependencies/ships.lock.json'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'scripts/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'vitest.config.ts'
+  pull_request:
+    paths:
+      - '.github/workflows/ci.yml'
+      - '.node-version'
+      - 'dependencies/ships.lock.json'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'playwright.config.ts'
+      - 'scripts/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'vitest.config.ts'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portorbit-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm install --global npm@11.19.1
+      - uses: actions/cache@v4
+        with:
+          path: .cache/ships/starforge-ships-0.1.0-4a9bc88193ff.tgz
+          key: ${{ runner.os }}-ships-${{ hashFiles('.node-version', 'dependencies/ships.lock.json') }}
+      - run: npm run setup
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm ls pixi.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portorbit-dist-${{ github.run_id }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  browser:
+    name: browser
+    runs-on: ubuntu-24.04
+    needs: ci
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm install --global npm@11.19.1
+      - uses: actions/cache@v4
+        with:
+          path: .cache/ships/starforge-ships-0.1.0-4a9bc88193ff.tgz
+          key: ${{ runner.os }}-ships-${{ hashFiles('.node-version', 'dependencies/ships.lock.json') }}
+      - run: npm run setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: portorbit-dist-${{ github.run_id }}
+          path: dist/
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}-chromium
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - run: npx playwright install-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f001-browser-evidence-${{ github.run_id }}
+          path: artifacts/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
