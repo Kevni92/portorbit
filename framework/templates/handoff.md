@@ -7,5 +7,6 @@
 - Prüfungen und tatsächliche Ergebnisse:
 - Offene Punkte / Blocker:
 - Claim abgeschlossen:
-- Nächste Rolle:
-- Nächster Auftrag: „Arbeite in [Repo] als [Rolle] an [Feature-ID]. Lies AGENTS.md, Issue und referenzierte Revisionen. Führe ausschließlich [Phase] aus und persistiere die Übergabe.“
+- Nächste Rolle / Umgebung (falls erforderlich):
+- Konkreter nächster Schritt / erforderliche Nutzerentscheidung (oder kein weiterer Schritt):
+- Kopierbarer Startprompt (falls weiterer Agentenauftrag sinnvoll): „Arbeite in [Repo] als [Rolle] an [Feature-ID]. Lies AGENTS.md, [Issue-Link] und [konkrete Fach-/Planrevision bzw. PR-Head]. Führe ausschließlich [Phase] aus; beachte [Grenzen] und liefere [Ergebnisse]. Persistiere die Übergabe und nenne dem Nutzer den nächsten Schritt sowie gegebenenfalls dessen Startprompt.“

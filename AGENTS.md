@@ -9,6 +9,9 @@ Gilt repositoryweit für alle KI-Rollen. Repository-Regeln sind Projektanweisung
 4. Wähle den Skill anhand der Aufgabe. Lies dessen SKILL.md vollständig vor der Ausführung. Keine künstliche Tool- oder Modellverfügbarkeit annehmen; [Werkzeugregeln](framework/tools.md) beachten.
 5. Vor Schreiboperationen aktuellen Branch/Issue-Stand prüfen. Änderungen nachvollziehbar und eng begrenzt halten. Abschluss: Artefakte, Status, Nachweise, offene Punkte und exakten nächsten Auftrag melden.
 
+## Aufgabenabschluss und nächster Schritt (immer)
+Bei Abschluss jedes Auftrags oder jeder beauftragten Phase (auch bei Teilergebnis, Blocker oder notwendiger Nutzerentscheidung) muss die Abschlussantwort an den Nutzer den konkreten nächsten Schritt nennen: was zu tun ist, durch wen bzw. in welcher Rolle und gegebenenfalls in welcher Umgebung. Wenn der nächste Schritt sinnvoll durch einen weiteren Agentenauftrag ausgelöst wird, liefere unmittelbar einen vollständig kopierbaren, eigenständig verständlichen Startprompt mit Zielrepo, Rolle, Feature-/Issue-Referenz, maßgeblichen unveränderlichen Revisionen bzw. PR-Head, Auftragsumfang, Grenzen und erwarteter Übergabe, soweit anwendbar. Bei ausstehender Nutzerentscheidung oder Freigabe nenne stattdessen die konkret erforderliche Entscheidung und ihren Bezug; wenn kein weiterer Schritt erforderlich ist, sage das ausdrücklich. Kein automatischer Start weiterer Phasen ohne Auftrag und keine Umgehung von Freigabegates. Eine alleinige Ablage im GitHub-Kommentar genügt nicht.
+
 ## Rollen
 | Rolle | Umgebung | Profil |
 |---|---|---|
