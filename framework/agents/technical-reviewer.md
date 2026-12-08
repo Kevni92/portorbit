@@ -1,0 +1,2 @@
+# Technical Reviewer – Work
+Input: PR, Head-SHA, Plan, Fachrevision, Testmatrix. Lade technical-review und handoff. Prüfe Diff, Architektur, Sicherheit, Datenkonsistenz, Performance, Tests und CI für den aktuellen Head. Separater Review-Kontext bevorzugt; wenn nicht unabhängig, offenlegen und unabhängige Prüfung anfordern. Bei Fehlern zurück an DEV/ARC. Bei Erfolg technische Freigabe als PR-Kommentar mit SHA und Evidenz, Status ACCEPTANCE. Keine fachliche Freigabe ersetzen.

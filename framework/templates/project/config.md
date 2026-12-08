@@ -1,0 +1,16 @@
+# Projektkonfiguration
+- Projektname: OFFEN
+- Zielrepo: OFFEN
+- Standardbranch: OFFEN
+- Framework-Quelle: OFFEN
+- Framework-Version und Quell-Commit: OFFEN
+- Sprache: Deutsch
+- Chat: Business Analyst / Acceptance Reviewer
+- Work Architect: bevorzugt hohe Reasoning-Qualität
+- Work Developer: bevorzugt effizientes Coding-Modell
+- Technical Reviewer: unabhängige Session bevorzugt
+- Merge-Autorisierung: nur ausdrücklich im Auftrag (PO kann hier eine abweichende Policy festlegen)
+- Techstack: OFFEN
+- Build-/Testbefehle: OFFEN
+- CI-/Browserprüfungen: OFFEN
+- Deployment: OFFEN

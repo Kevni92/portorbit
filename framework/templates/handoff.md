@@ -1,0 +1,11 @@
+# Übergabe F-NNN
+- Datum / Rolle / Session:
+- Status vorher → nachher:
+- Artefakte (Pfad, Commit/Blob-SHA):
+- Fachrevision / Planrevision:
+- PR / Head-SHA:
+- Prüfungen und tatsächliche Ergebnisse:
+- Offene Punkte / Blocker:
+- Claim abgeschlossen:
+- Nächste Rolle:
+- Nächster Auftrag: „Arbeite in [Repo] als [Rolle] an [Feature-ID]. Lies AGENTS.md, Issue und referenzierte Revisionen. Führe ausschließlich [Phase] aus und persistiere die Übergabe.“

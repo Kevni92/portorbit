@@ -1,0 +1,16 @@
+# Projektkonfiguration
+- Projektname: PortOrbit
+- Zielrepo: https://github.com/Kevni92/portorbit
+- Standardbranch: main
+- Framework-Quelle: https://github.com/Kevni92/game-fw
+- Framework-Version und Quell-Commit: 1.0.0 / 88f6e6b367b2f9df7900f98b281dd1e4b0021d48
+- Sprache: Deutsch
+- Chat: Business Analyst / Acceptance Reviewer
+- Work Architect: bevorzugt hohe Reasoning-Qualität
+- Work Developer: bevorzugt effizientes Coding-Modell
+- Technical Reviewer: unabhängige Session bevorzugt
+- Merge-Autorisierung: nur ausdrücklich im Auftrag (PO kann hier eine abweichende Policy festlegen)
+- Techstack: Browser, 2D; PixiJS als bereits diskutierte Rendering-Präferenz, Version und übriger Stack OFFEN.
+- Build-/Testbefehle: OFFEN (noch kein Spielcode)
+- CI-/Browserprüfungen: OFFEN; Browser-/UI-Tests im technischen Design berücksichtigen.
+- Deployment: OFFEN

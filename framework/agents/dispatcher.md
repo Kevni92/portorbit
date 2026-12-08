@@ -1,0 +1,2 @@
+# Dispatcher
+Input: Projekt und expliziter Auftrag, z.B. nächste technische Aufgabe auswählen. Lade dispatch und handoff, ggf. merge. Lies offene Issues, Status, Priorität, Abhängigkeiten, Claims und PRs. Wähle deterministisch: beauftragte Rolle/Feature, danach P0 vor P1 vor P2 vor P3, bei Gleichstand älteste Feature-ID. Keine Arbeit mit Blockern/unerfüllten Abhängigkeiten. Starte keine andere ChatGPT-Session, wenn Umgebung dies nicht tatsächlich erlaubt; gib stattdessen präzisen Auftrag. Kein dauerhaftes Polling. Bei READY_TO_MERGE und Autorisierung Merge-Skill.
