@@ -1,0 +1,42 @@
+name: TR-B01 browser qualification
+
+on:
+  push:
+    branches: [review/TR-B01-browser-proof]
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qualification:
+    name: Firefox, Google Chrome and Microsoft Edge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm install --global npm@11.19.1
+      - run: npm run setup
+      - run: npx vite build --config vite.review.config.ts
+      - run: npx playwright install --with-deps firefox chrome msedge
+      - name: Record actual browser and OS versions
+        run: |
+          cat /etc/os-release
+          firefox --version
+          google-chrome --version
+          microsoft-edge --version
+          npx playwright --version
+      - name: Run existing B1/B2 and stateful TR-B01 checks
+        run: npx playwright test --config playwright.review.config.ts
+        env:
+          CI: true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tr-b01-browser-evidence-${{ github.run_id }}
+          path: artifacts/tr-b01-browser/
+          if-no-files-found: error
+          retention-days: 14
