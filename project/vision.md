@@ -16,7 +16,7 @@ Browserbasierte 2D-Top-Down-Weltraum-Wirtschaftssimulation mit Bergbau, Handel, 
 - **Roguelike:** gewünschte Ausrichtung, konkrete Mechaniken OFFEN. Zufallsereignisse, Aufträge, Schiff-/Frachtverlust und optionaler Permadeath sind Ideen, keine freigegebenen Regeln.
 
 ## Zielplattformen
-Browser; konkrete Desktop-/Mobilanforderungen, Eingabemethoden und Deployment OFFEN.
+PO-Entscheidung vom 08.12.2026: MVP ausschließlich Desktop-Browser (Chrome, Firefox, Edge), responsive bildschirmfüllende Spielansicht, Tastatur und Maus. Smartphones, Tablets, Touch- und Controller-Steuerung sind zunächst nicht im Umfang. Konkrete Browser-/OS-Versionen, Mindestauflösung und Deployment OFFEN; spätere Erweiterung der Zielplattformen bedarf einer PO-Entscheidung.
 
 ## Nicht-Ziele und Constraints
 Kein 3D-Renderer, keine vorgerenderten Sprites für Schiffe und Asteroiden, keine astronomisch maßstabsgetreue Darstellung. Kein vollständiger visueller Schiffseditor. Keine unnötige Komplexität im MVP. Wirtschaft, Rendering und Spielregeln langfristig modular erweiterbar halten. Diese Vision dokumentiert die Nutzeridee, ersetzt keine explizite Feature-Fachfreigabe. Multiplayer, Persistenzmodell, Zeitmodell, Verlustregeln und Balancing OFFEN.
