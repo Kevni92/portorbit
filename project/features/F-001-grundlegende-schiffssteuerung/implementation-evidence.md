@@ -23,7 +23,7 @@ Datum: 2026-12-08. Rolle/Session: Developer / DEV-F001-20261208-01.
 - **T-03 – Eingabe:** `FlightInput` übersetzt die festgelegten Tastencodes in die öffentlichen Controllerbefehle. Achsen, Gegenrichtungen, Alternativen, F-Flanke, X-Bremse, editierbare Ziele, Keyup, Blur/Visibility und Pfeil-Default sind abgedeckt. Es werden keine privaten Controllerfelder verändert.
 - **T-04 – Simulation/Ressourcen:** `GameSession` übergibt pro Tickerereignis einen begrenzten Zeitschritt, sendet vier Befehle und ruft genau einmal `controller.update(dt)` auf; Kamera/View folgt danach. Tests prüfen Bewegung, 60-/20-Hz-Vergleich, Assistenz, Bremse, Fuel, Energiepriorität/Wiederkehr und deaktivierte Manövriertriebwerke direkt am echten Controller.
 - **T-05 – Resize/Fehlerpfad:** Canvas und Hinweis werden über dieselbe Resize-Verantwortung aktualisiert; Mindestgröße ist Breite `<1280` **oder** Höhe `<720`. Resize erstellt weder neue Session noch neues Canvas. Startfehler werden als DOM-Meldung mit Retry behandelt; konkurrierende Starts und Dispose sind zusätzlich unitgetestet. Bei fehlgeschlagener Rendererinitialisierung wird vor erfolgreichem Pixi-Init nicht über den noch nicht verfügbaren Canvas-Getter aufgeräumt.
-- **T-06 – Tests/CI:** `ci.yml` enthält einen schnellen Build-/Unitjob und einen bedingten Chromiumjob mit Dist-Artefakt, Browsercache an den Lockfilestand gebunden sowie Upload der Browsernachweise. GitHub-Actions-Ergebnis wird nach Erstellung des PR hier ergänzt.
+- **T-06 – Tests/CI:** `ci.yml` enthält einen schnellen Build-/Unitjob und einen bedingten Chromiumjob mit Dist-Artefakt, Browsercache an den Lockfilestand gebunden sowie Upload der Browsernachweise. Beide GitHub-Actions-Jobs liefen am Code-/Test-Head erfolgreich; konkreter Run steht unten.
 
 ## Tatsächlich ausgeführte Prüfungen
 
@@ -37,8 +37,9 @@ Datum: 2026-12-08. Rolle/Session: Developer / DEV-F001-20261208-01.
 | `npm ls pixi.js` | Root und Ships-Peer beide `pixi.js@8.23.0`, dedupliziert |
 | `git diff --check` | erfolgreich |
 | `PLAYWRIGHT_CHROMIUM_EXECUTABLE=/tmp/chromium npm run test:e2e` | **B1 und B2 bestanden**, 2 Tests, 0 Retries; Playwright 1.65.2 |
+| [GitHub Actions Run 48135352953](https://github.com/Kevni92/portorbit/actions/runs/48135352953) | Head `a4e147f6edc7b2eed61cf28e3ce403b05a702c85`: Jobs `ci` und `browser` erfolgreich; Playwright Chromium 159.0.8154.6; Browserartefakt `f001-browser-evidence-48135352953` (Artifact-ID `16200972329`) vorhanden |
 
-Lokaler Browsernachweis lief mit temporärer Chromium-Binary `158.0.8127.0` (nicht als Produktabhängigkeit eingecheckt), weil der Standarddownload in dieser Umgebung HTTP 403 lieferte. Der geplante GitHub-Actions-Browser ist Playwrights Chromium 159.0.8154.6; CI-Ergebnis folgt. Lokaler B1-Nachweis zeigt die gedrehte Startkorvette, vollflächige Canvas, Resizekontinuität sowie das Mindestgrößenoverlay. B2 erzwingt im Testharness fehlgeschlagene WebGL-/WebGPU-/2D-Kontexte, prüft sichtbaren Fehler und startet nach Retry genau eine Canvas-Ansicht ohne `pageerror`.
+Lokaler Browsernachweis lief mit temporärer Chromium-Binary `158.0.8127.0` (nicht als Produktabhängigkeit eingecheckt), weil der Standarddownload in dieser Umgebung HTTP 403 lieferte. GitHub Actions installierte erfolgreich Playwright Chromium 159.0.8154.6 und führte denselben B1/B2-Test erfolgreich aus. Der Run lädt die Screenshots als Artefakt hoch. Lokaler B1-Nachweis zeigt die gedrehte Startkorvette, vollflächige Canvas, Resizekontinuität sowie das Mindestgrößenoverlay. B2 erzwingt im Testharness fehlgeschlagene WebGL-/WebGPU-/2D-Kontexte, prüft sichtbaren Fehler und startet nach Retry genau eine Canvas-Ansicht ohne `pageerror`.
 
 Lokale Playwright-Ausgaben (Browserjob lädt Screenshots/Diagnose als Artefakt hoch):
 
@@ -46,6 +47,8 @@ Lokale Playwright-Ausgaben (Browserjob lädt Screenshots/Diagnose als Artefakt h
 - `artifacts/test-results/flight-B1-flight-input-ful-693ac-holds-and-resize-continuity/f001-browser-b1-overlay.png`
 - `artifacts/test-results/retry-B2-failed-WebGL-init-18521-nd-Retry-starts-one-session/f001-browser-b2-failure.png`
 - `artifacts/test-results/retry-B2-failed-WebGL-init-18521-nd-Retry-starts-one-session/f001-browser-b2.png`
+
+Der dokumentierte Actions-Run bezieht sich auf den Code-/Test-Head `a4e147f6edc7b2eed61cf28e3ce403b05a702c85`. Der Folgeschritt auf dem Featurebranch ergänzt ausschließlich diese Evidenzdatei; Runtime-, Test- und Workflowdateien blieben unverändert.
 
 **Noch nicht erfolgt:** native Sicht-/Kompatibilitätsqualifikation in Chrome, Firefox und Edge auf den im Plan genannten Desktop-OS-Versionen. Browserautomation allein weist diese Zielbrowser nicht nach. Das ist vor ACCEPTANCE durch Technical Reviewer/Acceptance Reviewer gezielt zu prüfen; Details stehen in der folgenden Matrix.
 
@@ -85,6 +88,6 @@ Lokale Playwright-Ausgaben (Browserjob lädt Screenshots/Diagnose als Artefakt h
 ## Status und Übergabe
 
 - Implementierungs-PR: [#7](https://github.com/Kevni92/portorbit/pull/7), offen, gegen `main`, ohne automatische Issue-Schließung. Der PR enthält die Planunterlagen aus PR #6, weil dieser noch offen ist; PR #6 bleibt ungemergt.
-- GitHub Actions: läuft am PR-Head; Run-URL, Head-SHA und einzelne Jobresultate werden hier nachgelesen und ergänzt.
-- Nächster Gate: getrennte Rolle **Technical Reviewer** prüft Diff, gefixte Revisionen, Evidenz, CI und die offenen Sicht-/Browserpunkte. Statuswechsel auf `TECHNICAL_REVIEW` erfolgt erst zusammen mit dieser konkreten Übergabe.
+- GitHub Actions: [Run 48135352953](https://github.com/Kevni92/portorbit/actions/runs/48135352953) bestanden (`ci`, `browser`) am Code-/Test-Head `a4e147f6edc7b2eed61cf28e3ce403b05a702c85`; Playwright-Artefakt hochgeladen.
+- Nächster Gate: getrennte Rolle **Technical Reviewer** prüft Diff, fixierte Revisionen, Evidenz, CI und die offenen Sicht-/Browserpunkte. Workflowstatus wird mit der konkreten Übergabe auf `TECHNICAL_REVIEW` gesetzt.
 - Kein Selbstreview als Abnahme, kein Merge.
