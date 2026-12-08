@@ -25,9 +25,6 @@ jobs:
       - name: Record actual browser and OS versions
         run: |
           cat /etc/os-release
-          firefox --version
-          google-chrome --version
-          microsoft-edge --version
           npx playwright --version
       - name: Run existing B1/B2 and stateful TR-B01 checks
         run: npx playwright test --config playwright.review.config.ts
