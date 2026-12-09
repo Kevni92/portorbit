@@ -2,30 +2,31 @@
 
 Fachrevision: **cf0d7c0a35f72fb32eda539f04afdf6e524e413f**, requirements-Blob b8be7fb650f08aaf4c23a26753ac67f7c88e566b; [PO-Gesamtfreigabe](https://github.com/Kevni92/portorbit/issues/2#issuecomment-7547826856).
 Designrevision: **derselbe Commit wie dieser Plan**, über [technical-design.md](technical-design.md) eindeutig; konkrete Commit-SHA wird im Feature-Issue und Dokumentations-PR fixiert.
-Analyse-/Codebasis: main **2df595662260d23b6cfd3de3053e50a5255788ac**; F-001 DONE; PR #8/#9 manuell integriert.
+Analyse-/Codebasis: main **5f0e1f390758b191cb7822c70896608c50753aa1**, F-001 DONE und Dokumentations-PR #10 manuell integriert. Bisherige Planrevision **54a7b2c44a12729fc44f122790cdd2af14772856**.
 Ships-Quelle: **4a9bc88193ffb544d2ac320190abd7b434436dee**, Paket 0.1.0, PixiJS 8.23.0. Vorhandene Toolchain/Lockfiles unverändert.
-Autor: Architect / ARC-F002-20261209-01, 09.12.2026.
-Kanonischer Status ausschließlich [Issue #2](https://github.com/Kevni92/portorbit/issues/2). Dies ist ein ausführbarer Plan, keine Implementierungs- oder Testevidenz.
+Technische Rückgabe: Architect / ARC-F002-20261209-02, 09.12.2026.
+Kanonischer Status ausschließlich [Issue #2](https://github.com/Kevni92/portorbit/issues/2). Der Plan dokumentiert den Architekturblocker und die davon abhängige Aufgabenfolge. Der öffentliche Q07-Körpervertrag ist am aktuellen Pin nicht belegt (G0, [F002-01](technical-design.md#f002-01--q07-sichtbarkeit-und-offener-darstellungsvertrag)).
 
 ## Reihenfolge und Abhängigkeiten
 
-T-01 → T-02 → T-03 → T-04 → T-05 → T-06. Alle Aufgaben gehören zu einem Feature-PR. Kein autonomer Start von F-003 oder späteren Phasen. Der Developer beginnt erst mit eigenem Rollenauftrag und dem Übergabegate aus Issue #2.
+PO-Entscheidung → Architect schließt G0 mit nachgewiesenem Vertrag und fixiert gültige Planrevision → T-01 → T-02 → T-03 → T-04 → T-05 → T-06. T-01 ist das Eingangsgate für die gesamte Implementierung. Die Aufgaben T-02 bis T-06 bleiben als abhängiger Entwurf dokumentiert. Alle Aufgaben gehören zu einem Feature-PR. Start erst mit eigenem Rollenauftrag und verifiziertem `READY_FOR_IMPLEMENTATION` aus Issue #2.
 
-Implementierungsbranch **feature/F-002-weltansicht-und-kamera** auf der fixierten Planrevision anlegen. Der offene Dokumentations-PR muss dazu nicht durch einen Agenten gemergt werden. Der PO kann ihn separat manuell integrieren; wie bei F-001 darf der Featurebranch die beiden Planunterlagen enthalten, solange der Dokumentations-PR noch offen ist. Vor Implementierung main gegen Planbasis vergleichen und relevante Deltas technisch revalidieren. Keine bestehende offene Brancharbeit überschreiben oder force-pushen.
+Der bestehende Implementierungsbranch **feature/F-002-weltansicht-und-kamera** steht auf der alten Planrevision `54a7b2c44a12729fc44f122790cdd2af14772856`. Vor einem späteren Neustart Ref und main erneut prüfen, relevante Deltas revalidieren und den Branch im Developer-Auftrag auf die dann gültige Planrevision per Fast-forward fortführen, sofern möglich. Bei Abweichung die Branchhistorie prüfen und koordinieren. Kein Force-Push. Ein Dokumentationsmerge allein schließt G0 nicht.
 
 ### F-002-T-01 – Paket-/Darstellungsvertrag und Testzugang absichern
 
-- Ziel: tatsächliche öffentliche APIs und Q07-Körpergeometrie am gepinnten Paket belegen, bevor der View umgebaut wird.
+- Befund der Rückgabe: öffentliche Vertragsprüfung am bestehenden Pin gescheitert. Der Designnachweis setzte `GraphicsContext.instructions` voraus, das PixiJS 8.23.0 als `@internal` kennzeichnet. `ShipView.parts` liefert keine aktive Bake-/Icon-Körpergeometrie. Details, Alternativen und PO-Entscheidung stehen in F002-01.
+- Ziel nach Freigabe: den von Architect belegten öffentlichen Q07-Körpervertrag am exakt freigegebenen Paket unabhängig bestätigen, bevor der View umgebaut wird.
 - AC: F-002-AC-05, F-002-AC-08, F-002-AC-10, F-002-AC-11.
 - Bestehend: dependencies/ships.lock.json, scripts/prepare-ships.mjs, package.json, package-lock.json, src/game/createPlayer.ts, tests/integration/package-contract.test.ts, vite.config.ts.
-- Neu: tests/fixtures/world-view.html, tests/fixtures/world-view.ts; bei Bedarf neue gezielte Vertragsfälle innerhalb vorhandener Testdateien.
-- Abhängigkeit: freigegebene Fachrevision und fixierter Design-/Plancommit; F-001 auf main.
-- Schritte:
-  1. AGENTS, Workflow, Developerprofil und Implementierungs-/Handoff-Anleitungen lesen; Issue/Claims prüfen, DEV-Claim setzen und Phasenwechsel gemäß Workflow.
-  2. Bestehendes npm run setup verwenden, Ships-Quellcommit und Archivhash gegen Lock prüfen, keine neue Libraryrevision auswählen. Vorhandene Build-/Testskripte nutzen.
-  3. Im Testfixture echte Camera, ShipRenderer, Starfield und Korvette erzeugen; öffentlicher ShipView.parts-/Graphics-Kontext und Icon-LOD identifizierbar, keine privaten Felder/Childindex-Annahmen. Die Bake-Quellgeometrie zum realen Bakezustand prüfen. Opak gefüllten Ursprung der Korvette und Verhalten an 10/160 px nachweisen.
-  4. Fixture mit echten WorldView/GameSession verbinden; steuerbarer Ticker und readonly Aufnahmen von Kamera, Session/Controlleridentität, State, ShipView-LOD, Starfield-Layer und ausgegebenen Frames ausschließlich im Testeinstieg. Keine Produktions-Debug-Globals/Backdoors.
-- Test/DoD: Paketpin-/Importreview R, gezielte Contractprobe, Nachweis des Geometrievertrags. Scheitert der öffentliche Vertrag, konkrete technische Rückgabe an Architect; keine erfundene API, keine Scope-/Pinänderung. Keine erneute komplette Ships-Testsuite.
+- Geplant: tests/fixtures/world-view.html und tests/fixtures/world-view.ts sowie gezielte Fälle im bestehenden Paketvertragstest.
+- Abhängigkeit: belegtes G0, fixierte Design-/Planrevision, F-001 auf main, separater Developer-Auftrag.
+- Schritte nach Freigabe:
+  1. Issue, Claims und Planrevision prüfen. Versions-/Archivpin mit bestehendem `npm run setup` bestätigen.
+  2. Den dann definierten öffentlichen Einstieg für realen Vektor, aktive Bake-Textur und tatsächliches Icon der Korvette prüfen. Gefüllte Anteile von transparenten Stellen, leerem Bounds-Bereich und Effekten unterscheiden. Transformationen, Bake-Pose/-Revision, Icon-Mindestskalierung, Culling und belegten gefüllten Innenbereich nach Zentrierung erfassen.
+  3. Wechsel knapp unter, an und über 10/160 CSS-Pixel projizierter Schiffslänge sowie Bake-Wiederverwendung und -Erneuerung prüfen. Nachweis der Körperdarstellung unabhängig vom späteren Guard erfassen.
+  4. Erst danach das separate Testfixture an echte Camera, ShipRenderer, Starfield, Korvette, GameSession und WorldView anschließen. Tickersteuerung und lesende Status-/Frameaufnahmen gehören zum Testeinstieg.
+- DoD: G0-Bestätigung mit öffentlichen Deklarationen und nachvollziehbarem Nachweis für alle drei LODs, Paketpinreview und unabhängiger Testzugang. Bounds, Radius, Punkttests und private Nodes/Pixi-Instruktionen ergeben keinen PASS. Bei Abweichung erneut an Architect übergeben. T-02 bis T-06 bleiben bis dahin gesperrt.
 
 ### F-002-T-02 – Kamera und Starfield im bestehenden View integrieren
 
@@ -64,9 +65,9 @@ Implementierungsbranch **feature/F-002-weltansicht-und-kamera** auf der fixierte
 - Neu: src/render/VisibilityGuard.ts, tests/integration/visibility-guard.test.ts.
 - Abhängigkeit: T-01-Geometrieprobe und T-02/T-03.
 - Schritte:
-  1. Öffentliche reale Füllpfade und Transformationen des aktiven ShipView-LOD gemäß F002-01 lesen/cachen. Bounds nur als Vorprüfung; keine neue Schiffs-/Icongeometrie, keine Runtime-GPU-Readbacks.
+  1. Den nach G0 explizit freigegebenen öffentlichen Vertrag auf den tatsächlich aktiven LOD anwenden. Der bisherige Pfad über Pixi-Instruktionen entfällt. Bounds dienen als Vorprüfung. Ein später autorisiertes alternatives Verfahren erfordert eine neue Design-/Planrevision.
   2. Robuste Polygon-/Viewportprüfung: Konkavität, schräger Anschnitt, Kanten durch Bild ohne innenliegende Eckpunkte, tangentialer Randkontakt. Positive sichtbare Körperfläche belegen; numerische Randreserve maximal 1 CSS-Pixel.
-  3. Nach normalem ShipRenderer.update, aber vor tatsächlicher Bildausgabe prüfen. Falls gecullt oder Körper vollständig verloren zu gehen droht, ausschließlich Kameraposition auf Schiff zurückführen. Zusätzlicher Bibliotheks-Update nur in dieser Ausnahme: dt=0 bei bereits erfolgtem ShipView.sync; dt beim vorher gecullten und noch nicht synchronisierten View. Keine zweite Animation-/Controllerentwicklung.
+  3. Vor der Bildausgabe den aktiven Körper prüfen. Culling vor LOD/Sync und tatsächlichen Flächenverlust getrennt nachweisen. In der Q07-Ausnahme ausschließlich die Kameraposition korrigieren. Zusätzlicher Bibliotheks-Update nur in dieser Ausnahme: dt=0 bei bereits erfolgtem ShipView.sync; dt beim vorher gecullten und noch nicht synchronisierten View. Animationsfortschritt und Controller-Schritt jeweils einmal belegen.
   4. Erst mit endgültiger Kamera Starfield aktualisieren und Stage ausgeben; denselben Weg für Start sowie unmittelbar ausgegebene Wheel-/Resizeframes nutzen. Kein Zoom-/LOD-/Controlleroverride.
   5. CPU-Stichprobe P, Cache-/Texturverhalten kontrollieren.
 - Test/DoD: I2 mit eigenständigen Geometrieoracles; B3 mit jedem tatsächlich ausgegebenen Frame und echtem Rendernachweis, insbesondere 30 px/m, diagonale Drift, Dreh-/Richtungswechsel, Flug+Wheel und Resize zurück in unterstützten Viewport. Gegenprobe: kein Schutz bei normalem Nachlauf oder noch klar sichtbarem Anschnitt; exakt Referenzformel. State-/LOD-/Zoomgleichheit trotz Korrektur. Kein Radius-PASS als Ersatz.
@@ -116,13 +117,13 @@ Implementierungsbranch **feature/F-002-weltansicht-und-kamera** auf der fixierte
 | F-002-AC-08 | T-01, T-02, T-05 | R/V: gleicher Seed und View in zwei neuen Instanzen |
 | F-002-AC-09 | T-02, T-03, T-04, T-05 | I1/I3, B2/B3: alle Mindestschwellen, Identität/Fortschritt/Zoom |
 | F-002-AC-10 | T-01, T-02, T-04, T-05, T-06 | R, Paketvertrag/B/V: reale Imports, Pin, Scope, keine Schattenphysik |
-| F-002-AC-11 | T-01, T-04, T-05 | I2, B3/Q/V: jeder ausgegebene Frame mit Körperteil, kein vorzeitiger Eingriff |
+| F-002-AC-11 | T-01, T-04, T-05 | G0 blockiert. Danach I2, B3/Q/V für Vektor, Bake und Icon: jeder ausgegebene Frame mit Körperteil, Glättung bei sichtbarem Anschnitt |
 | F-002-AC-12 | T-02, T-03, T-05 | I1, B2/Q: 10×10-Start, Resize, erste Welt-Radaktion |
 | F-002-AC-13 | T-03, T-05 | I3, B2/Q: UI-/Weltkontext inkl. Überlappung und Scrollende |
 
 ## Build-/CI-Plan und Evidenzgrenzen
 
-Nachweisgruppen, genaue Oracles/Toleranzen, Prüfzeitpunkte, Laufzeitbudget und Sonderfälle stehen verbindlich in Designabschnitt 6. Bestehende ci/browser-Jobs werden gezielt erweitert, nicht durch Vollmatrixtests ersetzt. Drei-Browser-Qualifikation nur am zur Freigabe angebotenen Head oder nach relevantem Delta; keine Wiederholung unveränderter Bibliotheksinternas. R/Q/V dürfen vorhandene revisionsgebundene Evidenz mit eigenem Integrationsnachweis verbinden; F-001-PASS ist kein F-002-PASS.
+G0 ist die offene Voraussetzung von I2, B3 und den Q07-Anteilen von Q/V/P. Die übrigen Nachweise und Budgets sind in Designabschnitt 6 für den späteren Implementierungslauf festgehalten. Für die Rückgabe wurde ausschließlich statische Evidenz erhoben. Bestehende ci/browser-Jobs werden gezielt erweitert, nicht durch Vollmatrixtests ersetzt. Drei-Browser-Qualifikation nur am zur Freigabe angebotenen Head oder nach relevantem Delta; keine Wiederholung unveränderter Bibliotheksinternas. R/Q/V dürfen vorhandene revisionsgebundene Evidenz mit eigenem Integrationsnachweis verbinden; F-001-PASS ist kein F-002-PASS.
 
 Die normale Produktansicht und der separate Testfixturebuild müssen dieselben Runtime-Module/Versionen nutzen. Zusätzlich einen Smoke auf dem normalen Produktbuild ausführen, damit der Testharness keine reale Anschlusslücke verdeckt. CI lädt den gebauten Stand weiter als Artefakt; Testfixturebuild im browser-Job explizit erstellen oder als gesondertes Artefakt von ci übernehmen, klar vom normalen dist getrennt. Bestehende Build-Pfadfilter bei einem eventuell neuen Test-Vite-Konfigpfad ergänzen. Keine testbaren Globals oder interaktiven Dummyfenster im ausgelieferten Produkt.
 
@@ -131,8 +132,8 @@ Evidence mit Code-/Test-Head abschließen, ergänzende Freigaben danach in Issue
 ## Risiken, Rollback und Gateprüfung
 
 - Bekannte Risiken: Q07-Silhouetten-/Bake-/Iconvertrag; zusätzliche Renderaktualisierung ohne doppelte Animation; Resize-/Kleinstviewport-Klemme; Wheel-Doppelaktion; Starfield-/Listenercleanup; verfügbare Zielbrowser. Maßnahmen und Zuständigkeiten im Design.
-- Keine offene fachliche Frage, kein bekannter blockierender Planentscheid. Die T-01-Probe und späteren Tests sind ausdrücklich Implementierungsaufgaben und keine in dieser Phase behaupteten Erfolge. Bei widerlegtem API-/Geometrievertrag Rückgabe an Architect; bei Fachkonflikt BA/PO.
+- Offener Blocker G0 betrifft AC-11 sowie die Q07-Anteile von AC-02/05/09/10. Kevin entscheidet anhand F002-01 über einen separaten Upstream-Auftrag, eine Machbarkeitsprüfung mit öffentlicher Pixi-API oder Zurückstellung. Bei gewünschter Änderung des fachlichen Verhaltens greift der BA-/PO-Freigabeprozess.
 - Kein neues Saveformat und keine Dependency-/Toolchainmigration. Rücknahme nur durch separaten PR, manueller PO-Merge; F-002 wäre dann erneut offen, kein DONE.
 - Technische Selbstprüfung des Plans: sechs sequenzielle Tasks, reale/neue Pfade getrennt, 13/13 Muss-AC zugeordnet, Tests nach Risiko gebündelt, Budgets/Prüfzeitpunkte/Fehler/Lifecycle/Abgrenzung enthalten.
-- Architect-Abschluss speichert nur technical-design.md und implementation-plan.md. Requirement-Blob, Produktdateien und F-003 bleiben unverändert. Konkrete Plan-SHA, Dokumentations-PR, tatsächliche statische Prüfungen, Gateergebnisse und Claimabschluss kommen in Issue-/PR-Kommentar.
+- Die Rückgaberevision umfasst technical-design.md und implementation-plan.md. Rückgabe-SHA, Dokumentations-PR, statische Prüfungen, offenes Gate und Claimabschluss werden im Issue festgehalten.
 - READY_FOR_IMPLEMENTATION nur mit fixierter verfügbarer Planrevision und null offenen blockierenden Planfragen. Ein offener Dokumentations-PR ist kein Agenten-Mergeauftrag. Fachliche Anforderungsfreigabe ist bereits vorhanden; die spätere Produktabnahme ist weiterhin erforderlich.
