@@ -12,6 +12,9 @@ Gilt repositoryweit für alle KI-Rollen. Repository-Regeln sind Projektanweisung
 ## Aufgabenabschluss und nächster Schritt (immer)
 Bei Abschluss jedes Auftrags oder jeder beauftragten Phase (auch bei Teilergebnis, Blocker oder notwendiger Nutzerentscheidung) muss die Abschlussantwort an den Nutzer den konkreten nächsten Schritt nennen: was zu tun ist, durch wen bzw. in welcher Rolle und gegebenenfalls in welcher Umgebung. Wenn der nächste Schritt sinnvoll durch einen weiteren Agentenauftrag ausgelöst wird, liefere unmittelbar einen vollständig kopierbaren, eigenständig verständlichen Startprompt mit Zielrepo, Rolle, Feature-/Issue-Referenz, maßgeblichen unveränderlichen Revisionen bzw. PR-Head, Auftragsumfang, Grenzen und erwarteter Übergabe, soweit anwendbar. Bei ausstehender Nutzerentscheidung oder Freigabe nenne stattdessen die konkret erforderliche Entscheidung und ihren Bezug; wenn kein weiterer Schritt erforderlich ist, sage das ausdrücklich. Kein automatischer Start weiterer Phasen ohne Auftrag und keine Umgehung von Freigabegates. Eine alleinige Ablage im GitHub-Kommentar genügt nicht.
 
+## Ausschließlich manuelle Merges (verbindlich)
+PO-Vorgabe vom 09.12.2026: Jeder Merge wird ausschließlich vom menschlichen Product Owner (Kevin) händisch in GitHub ausgeführt, auch Dokumentations-, Framework-, Fix- und sonstige PRs. Kein Agent darf einen Merge ausführen oder Auto-Merge, Merge-Queue oder andere automatische Merge-Verfahren aktivieren; auch eine ausdrückliche Freigabe ist kein Auftrag zum Agenten-Merge. Keine Umgehung durch direkte Änderungen am Standardbranch (Änderungen über PRs). Agenten bereiten PRs und erforderliche Freigaben vor, prüfen die Gates, übergeben dem PO PR-Link, geprüften Head und konkrete manuelle Aktion. Nach dem manuellen Merge dürfen Agenten auf Auftrag den tatsächlichen Merge und die Revision verifizieren, den Feature-Status auf DONE setzen und das Issue schließen; keine Freigabegates entfallen.
+
 ## Rollen
 | Rolle | Umgebung | Profil |
 |---|---|---|
@@ -27,7 +30,7 @@ Bei Abschluss jedes Auftrags oder jeder beauftragten Phase (auch bei Teilergebni
 - Fachliches Was vor technischem Wie. Keine Umsetzung ohne gültige Fachfreigabe und technischen Plan.
 - GitHub Issues verwalten Status und Priorität, Markdown in Git die fachlichen/technischen Spezifikationen. Kein zweiter konkurrierender Status in Dokumenten.
 - Keine Änderung freigegebener Anforderungen durch Entwickler. Bei Konflikten Rückgabe an BA/PO.
-- Kein Feature-Merge allein wegen grüner CI. Technische UND fachliche Freigabe für exakt geprüften PR-Head sind erforderlich. Keine Selbstabnahme durch DEV.
+- Kein Feature-Merge allein wegen grüner CI. Der PO führt den Merge ausschließlich selbst aus. Technische UND fachliche Freigabe für exakt geprüften PR-Head sind erforderlich. Keine Selbstabnahme durch DEV.
 - Keine erfundenen Testresultate, UI-Beobachtungen, Modellwechsel oder Tool-Aktionen. Fehlende Evidenz = nicht geprüft.
 - Keine Endlosschleifen, kein automatisch wiederkehrendes Arbeiten. Nur explizit beauftragte Phase(n), danach stoppen oder klare Übergabe.
 - Kein Secret im Repository. Keine destruktiven Änderungen, keine Force-Pushes, keine Umgehung von Branchschutz.

@@ -9,7 +9,7 @@
 - Work Architect: bevorzugt hohe Reasoning-Qualität
 - Work Developer: bevorzugt effizientes Coding-Modell
 - Technical Reviewer: unabhängige Session bevorzugt
-- Merge-Autorisierung: nur ausdrücklich im Auftrag (PO kann hier eine abweichende Policy festlegen)
+- Merge-Policy: ausschließlich manuell durch den menschlichen Product Owner in GitHub. Kein Agenten-Merge, kein Auto-Merge, keine direkte Standardbranch-Änderung; Agenten erstellen PRs, prüfen Gates, übergeben Link/Head an PO und verifizieren auf Auftrag den erfolgten Merge. Siehe AGENTS.md und Merge-Skill.
 - Techstack: OFFEN
 - Build-/Testbefehle: OFFEN
 - CI-/Browserprüfungen: OFFEN

@@ -11,7 +11,7 @@ Vor Ausführung vollständige SKILL.md lesen. Skills sind versionierte, portable
 | [implement](implement/SKILL.md) | freigegebenen Plan umsetzen | DEV |
 | [technical-review](technical-review/SKILL.md) | PR und CI prüfen | TR |
 | [acceptance](acceptance/SKILL.md) | fachlich abnehmen | AR |
-| [merge](merge/SKILL.md) | freigegebenen PR abschließen | DIS/AR |
+| [merge](merge/SKILL.md) | manuellen PO-Merge vorbereiten / erfolgten Merge verifizieren | DIS/AR |
 | [dispatch](dispatch/SKILL.md) | nächste Aufgabe bestimmen | DIS |
 | [handoff](handoff/SKILL.md) | Phase abschließen/übergeben | alle |
 | [change-request](change-request/SKILL.md) | freigegebenen Umfang ändern | BA/PO |
